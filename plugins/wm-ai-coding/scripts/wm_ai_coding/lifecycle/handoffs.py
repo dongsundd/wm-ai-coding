@@ -95,10 +95,10 @@ class HandoffOperations:
             if not previous or previous.get("skill") != current.skill or previous.get("kind") != "stage":
                 raise MachineError("required support needs the active primary stage parent")
             self._require_support(item, previous, before=selected)
-        handoff = {"id": uuid4().hex, "controller": "development-workflow", "change": name,
+        handoff = {"id": uuid4().hex, "controller": "using-e2e", "change": name,
                    "stage": item["stage"], "skill": selected, "requested_skill": skill or current.skill, "task": item.get("current_task"),
                    "scope": scope, "inputs": evidence, "status": "running", "started_at": now(),
-                   "instruction": "Perform only this scope and return control to development-workflow."}
+                   "instruction": "Perform only this scope and return control to using-e2e."}
         handoff.update(kind=role, parent_id=parent_id, trace_id=uuid4().hex,
                        workspace_id=str(self.repo), files_before=workspace_files(self.repo, process=True))
         if role == "stage" and selected == current.skill:

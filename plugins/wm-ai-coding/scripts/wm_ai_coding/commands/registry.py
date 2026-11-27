@@ -2,6 +2,7 @@
 from importlib import import_module
 
 TOOLS = {
+    "bootstrap": "Read-only startup diagnostics and explicit degraded recovery",
     "hook": "Host event bridge",
     "mcp": "MCP server launcher",
     "release": "Build or verify releases",

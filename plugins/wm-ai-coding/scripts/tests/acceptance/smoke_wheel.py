@@ -37,10 +37,15 @@ workflow=load_workflow(workflow_path())
 assert role_for(workflow,'python-development','apply') == 'profile'
 assert main(['--repo',str(Path.cwd()),'init','--no-gitignore']) == 0
 assert main(['--repo',str(Path.cwd()),'status']) == 0
+from wm_ai_coding.integrations.bootstrap import inspect_startup
+startup=inspect_startup(Path.cwd())
+assert startup['ready'], startup
+assert startup['distribution']=='wheel'
+assert Path(startup['launcher']['workdir']).resolve().is_relative_to(Path(sys.prefix).resolve())
 '''
         subprocess.run([str(python),'-c',code],check=True,timeout=30,env=env,cwd=root)
         executable = envroot / ('Scripts/wm.exe' if os.name == 'nt' else 'bin/wm')
-        for args in (['--help'], ['mcp', '--help'], ['release', '--help'], ['preflight', '--help'], ['hook', '--help'], ['--repo', str(root), 'status'], *[['--repo', str(root), name, '--help'] for name in ('hook', 'mcp', 'release', 'preflight')]):
+        for args in (['--help'], ['mcp', '--help'], ['release', '--help'], ['preflight', '--help'], ['hook', '--help'], ['--repo', str(root), 'bootstrap'], ['--repo', str(root), 'status'], *[['--repo', str(root), name, '--help'] for name in ('hook', 'mcp', 'release', 'preflight', 'bootstrap')]):
             result = subprocess.run([str(executable), *args], check=True, timeout=30, env=env, cwd=root, capture_output=True, text=True)
             assert result.stdout
         result = subprocess.run([str(executable), '--repo', str(root), 'hook', 'codex', 'SessionStart'], input=json.dumps({'cwd': str(root / 'unrelated')}), check=True, timeout=30, env=env, cwd=root, capture_output=True, text=True)

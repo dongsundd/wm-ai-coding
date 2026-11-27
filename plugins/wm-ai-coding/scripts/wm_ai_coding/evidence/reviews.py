@@ -39,10 +39,14 @@ def review_findings(repo: Path, change: Path, frontend: bool, *, change_name: st
                 findings.append("invalid review finding")
             elif item["severity"] == "blocking" and not item["resolved"]:
                 findings.append("unresolved blocking review finding")
-        if frontend:
+        from wm_ai_coding.evidence.runs import load_plan
+        checks = load_plan(change)
+        plan_meta = json.loads((change / "verification-plan.json").read_text(encoding="utf-8"))
+        browser_required = frontend and (plan_meta.get("frontend_runtime") != "native"
+                                         or any(check.get("kind") == "browser" for check in checks))
+        if browser_required:
             successful = []
-            from wm_ai_coding.evidence.runs import load_plan
-            for check in load_plan(change):
+            for check in checks:
                 if check.get("kind") != "browser":
                     continue
                 latest = latest_run(repo, change_name or change.name, check["id"])
@@ -74,7 +78,10 @@ def write_verification_summary(repo: Path, change: Path, *, frontend_changed: bo
         latest = latest_run(repo, change.name, check['id'])
         for reference in check.get('requirements', []) + check.get('scenarios', []):
             coverage[reference].append(latest[0]['id'])
-    result = {'schema_version': 1, 'status': 'passed', 'coverage': coverage}
+    from .result_reports import evidence_totals
+    records = [latest_run(repo, change.name, check['id'])[0] for check in load_plan(change)]
+    result = {'schema_version': 1, 'status': 'passed', 'coverage': coverage,
+              'execution_summary': evidence_totals(records)}
     (change / 'verification.json').write_text(json.dumps(result, indent=2), encoding='utf-8')
     return result
 
@@ -90,6 +97,10 @@ def verification_summary(repo: Path, change: Path, *, change_name: str | None = 
             return ["structured coverage is incomplete or unknown"]
         from wm_ai_coding.evidence.runs import load_plan
         records = {c["id"]: latest_run(repo, change_name or change.name, c["id"]) for c in load_plan(change)}
+        if 'execution_summary' in data:
+            from .result_reports import evidence_totals
+            if any(record is None for record in records.values()) or data['execution_summary'] != evidence_totals([record[0] for record in records.values()]):
+                return ['execution summary differs from current run records']
         for ref, run_ids in refs.items():
             if not isinstance(run_ids, list) or not run_ids:
                 return ["coverage needs run IDs"]

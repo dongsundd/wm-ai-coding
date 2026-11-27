@@ -15,6 +15,8 @@ from uuid import uuid4
 
 from wm_ai_coding.evidence.inspection import digest, inspect_change, requirement_inventory
 from wm_ai_coding.infrastructure.identity import VERSION, PROTOCOL_VERSION, fingerprint
+from wm_ai_coding.evidence.result_reports import validate_report, report_path, report_identity, collect_report, report_findings
+from wm_ai_coding.integrations.preconditions import validate_preconditions, inspect_preconditions
 
 
 EXCLUDED = {".git", ".wm", "sdd", ".codegraph", ".playwright-mcp", ".worktrees",
@@ -43,7 +45,9 @@ def workspace_digest(repo: Path) -> str:
 
 
 def environment_identity(repo: Path, checks: list[dict]) -> dict:
-    names = sorted({name for check in checks for name in check.get("environment", [])})
+    names = sorted({name for check in checks for name in check.get("environment", [])}
+                   | {condition['name'] for check in checks for condition in check.get('preflight', [])
+                      if condition.get('kind') == 'env'})
     artifacts = sorted({name for check in checks for name in check.get("artifacts", [])})
     for name in artifacts:
         if not scoped(repo, name).is_file():
@@ -83,6 +87,8 @@ def load_plan(change: Path) -> list[dict]:
     except (OSError, ValueError) as exc:
         raise ValueError("verification-plan.json is missing or invalid") from exc
     checks = data.get("checks") if isinstance(data, dict) else None
+    if isinstance(data, dict) and data.get("frontend_runtime") not in (None, "web", "native"):
+        raise ValueError("frontend_runtime must be web or native")
     if not isinstance(checks, list) or not checks:
         raise ValueError("verification plan needs non-empty checks")
     seen: set[str] = set()
@@ -99,6 +105,9 @@ def load_plan(change: Path) -> list[dict]:
             raise ValueError("invalid check kind")
         if "task" in check and not isinstance(check["task"], str):
             raise ValueError("invalid check task")
+        validate_preconditions(check.get('preflight', []))
+        if 'test_report' in check:
+            validate_report(check['test_report'])
         for field in ("requirements", "scenarios", "environment", "artifacts"):
             refs = check.get(field, [])
             if not isinstance(refs, list) or not all(isinstance(ref, str) and ref.strip() for ref in refs):
@@ -121,17 +130,27 @@ def run_check(repo: Path, change: Path, check_id: str, *, timeout: float = 300, 
               "exit_code": None, "task": check.get("task"), "kind": check.get("kind", "test"),
               "check_digest": fingerprint(check), "trace_id": run_id, "workspace_id": str(repo.resolve())}
     record.update(context or {})
+    report = check.get('test_report')
+    before_report = report_identity(report_path(repo, report)) if report else None
     path = directory / "record.json"
     path.write_text(json.dumps(record, indent=2), encoding="utf-8")
     started = time.monotonic()
     try:
         with (directory / "stdout.log").open("wb") as stdout, (directory / "stderr.log").open("wb") as stderr:
-            process = subprocess.run(check["argv"], cwd=repo, stdin=subprocess.DEVNULL,
-                                     stdout=stdout, stderr=stderr, timeout=timeout, check=False)
-        record.update(status="passed" if process.returncode == 0 else "failed", exit_code=process.returncode)
+            record['preflight'] = inspect_preconditions(repo, check.get('preflight', []))
+            if record['preflight']['ready']:
+                process = subprocess.run(check["argv"], cwd=repo, stdin=subprocess.DEVNULL,
+                                         stdout=stdout, stderr=stderr, timeout=timeout, check=False)
+                record.update(status="passed" if process.returncode == 0 else "failed", exit_code=process.returncode)
+                if report:
+                    record['test_results'] = collect_report(repo, report, directory, before=before_report)
+                    if record['test_results']['findings']:
+                        record['status'] = 'failed'
+            else:
+                record.update(status='failed', error='environment preflight failed; check was not started')
     except subprocess.TimeoutExpired:
         record["status"] = "timed_out"
-    except OSError as exc:
+    except (OSError, ValueError) as exc:
         record.update(status="failed", error=str(exc))
     except KeyboardInterrupt:
         record["status"] = "cancelled"
@@ -180,6 +199,8 @@ def verification_findings(repo: Path, change: Path, *, change_name: str | None =
             findings.append(f"check has no run: {check['id']}")
             continue
         record, directory = max(matching, key=lambda item: str(item[0].get("started_at", "")))
+        if 'test_report' in check and not record.get('test_results'):
+            findings.append(f"check is missing its declared test report: {check['id']}")
         if (record.get("status") != "passed" or record.get("exit_code") != 0
                 or record.get("inputs") != current or record.get("outputs") != current
                 or record.get("argv") != check["argv"]
@@ -187,6 +208,7 @@ def verification_findings(repo: Path, change: Path, *, change_name: str | None =
                 or record.get("stdout_sha256") != digest(directory / "stdout.log")
                 or record.get("stderr_sha256") != digest(directory / "stderr.log")):
             findings.append(f"check has failed, incomplete or stale run: {check['id']}")
+        findings.extend(f"{check['id']}: {finding}" for finding in report_findings(record, directory))
     return findings
 
 
@@ -220,7 +242,9 @@ def task_acceptance(repo: Path, change: Path, task: dict, *, handoff_id: str) ->
                 or record.get("check_digest") != fingerprint(check)
                 or record.get("task") != task["id"] or record.get("handoff_id") != handoff_id
                 or record.get("stdout_sha256") != digest(directory / "stdout.log")
-                or record.get("stderr_sha256") != digest(directory / "stderr.log")):
+                or record.get("stderr_sha256") != digest(directory / "stderr.log")
+                or ('test_report' in check and not record.get('test_results'))
+                or report_findings(record, directory)):
             raise ValueError("task acceptance run is failed, stale or belongs to another handoff")
         accepted.append(record)
     return accepted

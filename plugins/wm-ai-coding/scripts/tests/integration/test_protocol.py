@@ -233,6 +233,17 @@ class ReviewTests(unittest.TestCase):
             self.assertEqual([],review_findings(repo,c,False))
             self.assertTrue(review_findings(repo,c,True))
 
+    def test_native_frontend_declares_browser_not_applicable(self):
+        from wm_ai_coding.evidence.reviews import record_review, review_findings
+        with tempfile.TemporaryDirectory() as d:
+            repo=Path(d); m,c=advance_to_apply(repo)
+            plan=c/'verification-plan.json'
+            data=json.loads(plan.read_text(encoding='utf-8'))
+            data['frontend_runtime']='native'
+            plan.write_text(json.dumps(data),encoding='utf-8')
+            record_review(repo,c,reviewer='reviewer',mode='self',findings=[])
+            self.assertEqual([],review_findings(repo,c,True))
+
 
 class EvalTests(unittest.TestCase):
     def test_behavior_evaluation_reports_cases_not_just_test_count(self):

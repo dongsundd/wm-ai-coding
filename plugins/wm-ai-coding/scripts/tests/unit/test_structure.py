@@ -15,6 +15,29 @@ ENTRY = PLUGIN_ROOT / 'scripts/wm.py'
 
 
 class StructureTests(unittest.TestCase):
+    def test_brief_surfaces_other_open_changes_without_exceeding_budget(self):
+        from wm_ai_coding.infrastructure.diagnostics import brief
+        machine = Mock()
+        machine.status.return_value = {
+            'active_change': 'old-account',
+            'changes': {
+                'old-account': {'stage': 'clarify', 'status': 'ready'},
+                'home-app': {'stage': 'verify', 'status': 'ready'},
+                'finished': {'stage': 'archive', 'status': 'archived'},
+            },
+        }
+        result = brief(machine)
+        self.assertEqual('old-account', result['change'])
+        self.assertEqual([{'name': 'home-app', 'stage': 'verify', 'status': 'ready'}], result['other_open_changes'])
+        self.assertLessEqual(len(json.dumps(result).encode()), 2048)
+        machine.status.return_value['changes'].update({
+            f'change-{index:02d}-' + 'x' * 80: {'stage': 'apply', 'status': 'ready'}
+            for index in range(30)
+        })
+        crowded = brief(machine)
+        self.assertGreater(crowded['other_open_changes_omitted'], 0)
+        self.assertLessEqual(len(json.dumps(crowded).encode()), 2048)
+
     def test_hook_accepts_only_exact_unified_source_entry(self):
         from wm_ai_coding.integrations import hooks
         with tempfile.TemporaryDirectory() as directory:
@@ -25,6 +48,34 @@ class StructureTests(unittest.TestCase):
             with patch.object(hooks, 'load_plan', return_value=[]):
                 for path, expected in [(PLUGIN_ROOT / 'scripts/wm.py', 'allow'), (machine.repo / 'wm.py', 'deny')]:
                     response = hooks.handle_hook(machine, 'codex', 'PreToolUse', {'tool_name': 'Bash', 'tool_input': {'command': f'python "{path.as_posix()}" status'}})
+                    self.assertEqual(expected, response['hookSpecificOutput']['permissionDecision'])
+
+    def test_hook_accepts_absolute_powershell_launcher(self):
+        from wm_ai_coding.integrations import hooks
+        with tempfile.TemporaryDirectory() as directory:
+            machine = Mock()
+            machine.repo = Path(directory)
+            machine.status.return_value = {'active_change': 'c1', 'changes': {'c1': {'stage': 'apply'}}}
+            machine._change_path.return_value = machine.repo / 'sdd/changes/c1'
+            command = f'& "{sys.executable}" "{ENTRY}" --repo "{machine.repo}" brief'
+            with patch.object(hooks, 'load_plan', return_value=[]):
+                response = hooks.handle_hook(machine, 'codex', 'PreToolUse',
+                                             {'tool_name': 'PowerShell', 'tool_input': {'command': command}})
+            self.assertEqual('allow', response['hookSpecificOutput']['permissionDecision'])
+
+    def test_hook_accepts_module_only_from_plugin_scripts_directory(self):
+        from wm_ai_coding.integrations import hooks
+        with tempfile.TemporaryDirectory() as directory:
+            machine = Mock()
+            machine.repo = Path(directory)
+            machine.status.return_value = {'active_change': 'c1', 'changes': {'c1': {'stage': 'apply'}}}
+            machine._change_path.return_value = machine.repo / 'sdd/changes/c1'
+            command = f'& "{sys.executable}" -m wm_ai_coding --repo "{machine.repo}" brief'
+            with patch.object(hooks, 'load_plan', return_value=[]):
+                for workdir, expected in ((PLUGIN_ROOT / 'scripts', 'allow'), (machine.repo, 'deny')):
+                    response = hooks.handle_hook(machine, 'codex', 'PreToolUse',
+                                                 {'tool_name': 'PowerShell', 'tool_input':
+                                                  {'command': command, 'workdir': str(workdir)}})
                     self.assertEqual(expected, response['hookSpecificOutput']['permissionDecision'])
 
     def test_tests_are_nested_and_have_no_test_module_dependencies(self):
@@ -41,7 +92,7 @@ class StructureTests(unittest.TestCase):
     def test_only_public_entry_at_scripts_root(self):
         self.assertEqual({'wm.py', 'pyproject.toml'}, {p.name for p in (PLUGIN_ROOT / 'scripts').iterdir() if p.is_file()})
         package = PLUGIN_ROOT / 'scripts/wm_ai_coding'
-        self.assertEqual({'__init__.py', 'entrypoint.py'}, {p.name for p in package.glob('*.py')})
+        self.assertEqual({'__init__.py', '__main__.py', 'entrypoint.py'}, {p.name for p in package.glob('*.py')})
         for group in ('commands', 'lifecycle', 'evidence', 'integrations', 'infrastructure'):
             self.assertTrue((package / group / '__init__.py').is_file())
 

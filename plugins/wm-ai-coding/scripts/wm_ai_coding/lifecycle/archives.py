@@ -64,6 +64,8 @@ def export_evidence(repo: Path, change: Path, receipts: dict | None = None) -> N
         target.mkdir(parents=True, exist_ok=True)
         for name in ("record.json", "stdout.log", "stderr.log"):
             shutil.copyfile(directory / name, target / name)
+        if record.get('test_results', {}).get('snapshot') == 'test-report.xml':
+            shutil.copyfile(directory / 'test-report.xml', target / 'test-report.xml')
     (change / "evidence/task-receipts.json").write_text(json.dumps(receipts or {}, indent=2), encoding="utf-8")
 
 

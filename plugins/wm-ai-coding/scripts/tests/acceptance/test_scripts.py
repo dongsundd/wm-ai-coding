@@ -22,11 +22,11 @@ class EntryTests(unittest.TestCase):
     def test_help_lists_all_public_commands(self):
         result = self.invoke('--help')
         self.assertEqual(0, result.returncode, result.stderr)
-        for name in ('status', 'hook', 'mcp', 'release', 'preflight'):
+        for name in ('status', 'hook', 'mcp', 'release', 'preflight', 'bootstrap'):
             self.assertIn(name, result.stdout)
 
     def test_tool_help(self):
-        for name in ('hook', 'mcp', 'release', 'preflight'):
+        for name in ('hook', 'mcp', 'release', 'preflight', 'bootstrap'):
             with self.subTest(command=name):
                 result = self.invoke(name, '--help')
                 self.assertEqual(0, result.returncode, result.stderr)

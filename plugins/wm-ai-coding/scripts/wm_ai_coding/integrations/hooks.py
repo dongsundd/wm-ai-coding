@@ -31,7 +31,7 @@ def handle_hook(machine, host: str, event: str, payload: dict) -> dict:
     name = payload.get("change") or state.get("active_change")
     item = state.get("changes", {}).get(name)
     if event in {"SessionStart", "UserPromptSubmit", "PreCompact", "PostCompact", "session-start"}:
-        content = json.dumps(brief(machine, name), ensure_ascii=False) if item else "WM: no active change; development requests enter development-workflow."
+        content = json.dumps(brief(machine, name), ensure_ascii=False) if item else "WM: no active change; development requests enter using-e2e."
         if host == "dsh":
             return {"context": content}
         return {"hookSpecificOutput": {"hookEventName": event, "additionalContext": content}}
@@ -74,15 +74,21 @@ def handle_hook(machine, host: str, event: str, payload: dict) -> dict:
             words = shlex.split(command, posix=True)
         except ValueError:
             return decision(host, False, "cannot parse shell command; use a declared argv check")
+        if words[:1] == ["&"]:
+            words = words[1:]
         if any(token in command for token in (";", "\n", "&&", "||", "|", ">", "<", "`", "$(")):
             return decision(host, False, "compound shell command requires host review; use declared checks")
         # A literal WM controller invocation is allowed; never match by substring.
         controller = (words and Path(words[0]).name.lower() in {"wm", "wm.exe"})
-        if len(words) > 1 and Path(words[0]).name.lower() in {"python", "python3", "python.exe"}:
+        if len(words) > 2 and Path(words[0]).name.lower() in {"python", "python3", "python.exe"} and words[1:3] == ["-m", "wm_ai_coding"]:
+            from ..infrastructure.paths import plugin_root
+            workdir = Path(args.get("workdir") or payload.get("cwd") or machine.repo).resolve()
+            controller = workdir == (plugin_root() / "scripts").resolve()
+        elif len(words) > 1 and Path(words[0]).name.lower() in {"python", "python3", "python.exe"}:
             wrapper = Path(words[1]).resolve()
             from ..infrastructure.paths import plugin_root
             root = plugin_root()
-            expected = (root / "scripts/wm.py", root / "skills/development-workflow/scripts/harness_state.py")
+            expected = (root / "scripts/wm.py", root / "skills/using-e2e/scripts/harness_state.py")
             controller = wrapper in {path.resolve() for path in expected}
         if controller:
             return decision(host, True, "WM controller enforces its own gates; host permissions still apply")

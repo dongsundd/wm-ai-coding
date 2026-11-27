@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "wm-ai-coding",
-  "version": "0.9.1",
+  "version": "0.9.3",
   "description": "按研发流程组织需求、设计、开发、测试、评审与交付的 AI Coding Harness",
   "extensions": {
     "com.openai": {
@@ -9,7 +9,7 @@
       "interface": {
         "displayName": "WM AI Coding Harness",
         "shortDescription": "需求到验收的可追溯研发工作流",
-        "longDescription": "通过 development-workflow 编排 24 个阶段与支撑技能，区分需求规格、技术设计和测试设计，并以当前测试及评审证据完成验收。",
+        "longDescription": "通过 using-e2e 编排 24 个阶段与支撑技能，区分需求规格、技术设计和测试设计，并以当前测试及评审证据完成验收。",
         "developerName": "WM AI Coding",
         "category": "Developer Tools",
         "capabilities": [
@@ -19,10 +19,10 @@
           "Browser Automation"
         ],
         "defaultPrompt": [
-          "使用 development-workflow 完整实施并验证这个需求。",
-          "通过 development-workflow 继续当前 OpenSpec 变更。",
-          "使用 development-workflow 检查当前变更是否满足交付门禁。",
-          "使用 development-workflow 按最小独立验收任务持续执行到验证完成。"
+          "使用 using-e2e 完整实施并验证这个需求。",
+          "通过 using-e2e 继续当前 OpenSpec 变更。",
+          "使用 using-e2e 检查当前变更是否满足交付门禁。",
+          "使用 using-e2e 按最小独立验收任务持续执行到验证完成。"
         ]
       }
     }

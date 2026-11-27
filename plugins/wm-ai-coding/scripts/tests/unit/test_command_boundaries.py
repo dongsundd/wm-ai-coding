@@ -16,7 +16,7 @@ from support.paths import PLUGIN_ROOT
 
 class CommandBoundaryTests(unittest.TestCase):
     def test_every_command_owns_its_main(self):
-        for name in ('hook', 'mcp', 'preflight', 'release', 'workflow'):
+        for name in ('hook', 'mcp', 'preflight', 'release', 'bootstrap', 'workflow'):
             with self.subTest(command=name):
                 module = importlib.import_module('wm_ai_coding.commands.' + name)
                 self.assertEqual(module.__name__, module.main.__module__)
@@ -58,6 +58,32 @@ class CommandBoundaryTests(unittest.TestCase):
                 result = hook_bridge.dispatch('codex', 'SessionStart', {'cwd': directory})
         self.assertEqual('', output.getvalue())
         self.assertEqual('SessionStart', result['hookSpecificOutput']['hookEventName'])
+
+    def test_hook_supplies_absolute_plugin_and_project_paths_without_wm_on_path(self):
+        from wm_ai_coding.integrations import hook_bridge
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            plugin = root / 'installed plugin'
+            module = plugin / 'scripts/wm_ai_coding/__main__.py'
+            module.parent.mkdir(parents=True)
+            module.write_text('')
+            project = root / 'project'
+            project.mkdir()
+            with patch.dict('os.environ', {'PLUGIN_ROOT': str(plugin)}):
+                result = hook_bridge.dispatch('codex', 'SessionStart', {'cwd': str(project)})
+            context = result['hookSpecificOutput']['additionalContext']
+            launcher = json.loads(context.split('WM absolute launcher: ', 1)[1])
+            self.assertEqual('wm_ai_coding', launcher['module'])
+            self.assertEqual(str((plugin / 'scripts').resolve()), launcher['workdir'])
+            self.assertEqual(str(project.resolve()), launcher['repo'])
+            self.assertTrue(Path(launcher['python']).is_absolute())
+            self.assertEqual([launcher['python'], '-m', launcher['module'], '--repo', launcher['repo']], launcher['argv_prefix'])
+
+    def test_bundled_module_runs_without_python_package_install(self):
+        result = subprocess.run([sys.executable, '-m', 'wm_ai_coding', '--help'],
+                                cwd=PLUGIN_ROOT / 'scripts', capture_output=True, text=True)
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertIn('brief', result.stdout)
 
     def test_hook_service_uses_explicit_repo(self):
         from wm_ai_coding.integrations import hook_bridge

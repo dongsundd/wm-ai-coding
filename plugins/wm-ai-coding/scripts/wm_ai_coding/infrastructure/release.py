@@ -22,7 +22,10 @@ def build(root: Path):
     (root / "plugin.json").write_text(json.dumps(portable, indent=2, ensure_ascii=False)+"\n", encoding="utf-8", newline="\n")
     hooks = root / "hooks"; hooks.mkdir(exist_ok=True)
     events=["SessionStart","UserPromptSubmit","PreToolUse","PostToolUse","Stop","PreCompact","PostCompact"]
-    config={"hooks":{event:[{"hooks":[{"type":"command","command":f'python "${{PLUGIN_ROOT}}/scripts/wm.py" hook codex {event}',"timeout":10}]}] for event in events}}
+    config={"hooks":{event:[{"hooks":[{"type":"command",
+        "command":f'cd "${{PLUGIN_ROOT}}/scripts" && python -m wm_ai_coding hook codex {event}',
+        "commandWindows":f'powershell -NoProfile -Command "Set-Location -LiteralPath \'${{PLUGIN_ROOT}}/scripts\'; python -m wm_ai_coding hook codex {event}"',
+        "timeout":10}]}] for event in events}}
     (hooks/"codex.json").write_text(json.dumps(config,indent=2)+"\n",encoding="utf-8", newline="\n")
     for relative in (".claude-plugin/plugin.json", ".mcp.json", "mcp.json", "hooks/claude.json"):
         (root / relative).unlink(missing_ok=True)

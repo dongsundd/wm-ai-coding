@@ -28,6 +28,7 @@ def parser(*, include_tools: bool = False) -> argparse.ArgumentParser:
     check = commands.add_parser("check"); check.add_argument("check_id"); check.add_argument("--change")
     check.add_argument("--timeout", type=float, default=300)
     recovery = commands.add_parser("recovery"); recovery.add_argument("--change")
+    recovery.add_argument('--degraded-record', type=Path)
     handoff = commands.add_parser("handoff"); handoff.add_argument("--change")
     handoff.add_argument("--scope", nargs="+", required=True)
     handoff.add_argument("--skill", help="Registered stage/support/profile/operation")
@@ -68,7 +69,12 @@ def run(args: argparse.Namespace) -> dict:
     if args.command == "approve": return machine.approve_design(args.change, reference=args.reference)
     if args.command == "condition": return machine.set_frontend(args.change, args.value == "true")
     if args.command == "check": return machine.run_check(args.change, args.check_id, timeout=args.timeout)
-    if args.command == "recovery": return machine.recovery(args.change)
+    if args.command == "recovery":
+        packet = machine.recovery(args.change)
+        if args.degraded_record:
+            from ..integrations.bootstrap import reconcile_degraded
+            packet['degraded_reconciliation'] = reconcile_degraded(machine.repo, args.degraded_record)
+        return packet
     if args.command == "handoff": return machine.handoff(args.change, scope=args.scope, skill=args.skill, parent_id=args.parent)
     if args.command == "finish-handoff":
         return machine.finish_handoff(args.change, args.handoff_id, args.result, args.output, reason=args.reason)

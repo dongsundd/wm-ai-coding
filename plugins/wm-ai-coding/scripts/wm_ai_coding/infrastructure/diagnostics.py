@@ -14,14 +14,25 @@ from wm_ai_coding.infrastructure.registry import validate_registry
 def brief(machine, change=None, *, limit=2048) -> dict:
     state = machine.status(); name = change or state.get("active_change")
     if not name or name not in state["changes"]:
-        return {"controller": "development-workflow", "next": "select or create a change"}
+        return {"controller": "using-e2e", "next": "select or create a change"}
     item = state["changes"][name]
-    result = {"controller": "development-workflow", "change": name[:120], "stage": item["stage"], "status": item["status"],
+    result = {"controller": "using-e2e", "change": name[:120], "stage": item["stage"], "status": item["status"],
               "task": (item.get("current_task") or {}).get("id"), "missing_gates": item.get("missing_gates", [])[:12],
               "handoff": (item.get("last_handoff") or {}).get("id"),
-              "next": "wm recovery --change " + name[:120], "integrity": (item.get("integrity") or {}).get("status")}
+              "next": "recovery --change " + name[:120], "integrity": (item.get("integrity") or {}).get("status")}
+    others = sorted(
+        ({"name": other_name[:120], "stage": other["stage"], "status": other["status"]}
+         for other_name, other in state["changes"].items()
+         if other_name != name and other.get("status") != "archived"),
+        key=lambda other: other["name"],
+    )
+    result["other_open_changes"] = others[:6]
+    result["other_open_changes_omitted"] = max(0, len(others) - 6)
+    while result["other_open_changes"] and len(json.dumps(result).encode()) > limit:
+        result["other_open_changes"].pop()
+        result["other_open_changes_omitted"] += 1
     if len(json.dumps(result).encode()) > limit:
-        return {"controller": "development-workflow", "next": "wm recovery (brief exceeds budget)"}
+        return {"controller": "using-e2e", "next": "recovery (brief exceeds budget)"}
     return result
 
 

@@ -5,7 +5,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python \"${PLUGIN_ROOT}/scripts/wm.py\" hook codex SessionStart",
+            "command": "cd \"${PLUGIN_ROOT}/scripts\" && python -m wm_ai_coding hook codex SessionStart",
+            "commandWindows": "powershell -NoProfile -Command \"Set-Location -LiteralPath '${PLUGIN_ROOT}/scripts'; python -m wm_ai_coding hook codex SessionStart\"",
             "timeout": 10
           }
         ]
@@ -16,7 +17,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python \"${PLUGIN_ROOT}/scripts/wm.py\" hook codex UserPromptSubmit",
+            "command": "cd \"${PLUGIN_ROOT}/scripts\" && python -m wm_ai_coding hook codex UserPromptSubmit",
+            "commandWindows": "powershell -NoProfile -Command \"Set-Location -LiteralPath '${PLUGIN_ROOT}/scripts'; python -m wm_ai_coding hook codex UserPromptSubmit\"",
             "timeout": 10
           }
         ]
@@ -27,7 +29,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python \"${PLUGIN_ROOT}/scripts/wm.py\" hook codex PreToolUse",
+            "command": "cd \"${PLUGIN_ROOT}/scripts\" && python -m wm_ai_coding hook codex PreToolUse",
+            "commandWindows": "powershell -NoProfile -Command \"Set-Location -LiteralPath '${PLUGIN_ROOT}/scripts'; python -m wm_ai_coding hook codex PreToolUse\"",
             "timeout": 10
           }
         ]
@@ -38,7 +41,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python \"${PLUGIN_ROOT}/scripts/wm.py\" hook codex PostToolUse",
+            "command": "cd \"${PLUGIN_ROOT}/scripts\" && python -m wm_ai_coding hook codex PostToolUse",
+            "commandWindows": "powershell -NoProfile -Command \"Set-Location -LiteralPath '${PLUGIN_ROOT}/scripts'; python -m wm_ai_coding hook codex PostToolUse\"",
             "timeout": 10
           }
         ]
@@ -49,7 +53,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python \"${PLUGIN_ROOT}/scripts/wm.py\" hook codex Stop",
+            "command": "cd \"${PLUGIN_ROOT}/scripts\" && python -m wm_ai_coding hook codex Stop",
+            "commandWindows": "powershell -NoProfile -Command \"Set-Location -LiteralPath '${PLUGIN_ROOT}/scripts'; python -m wm_ai_coding hook codex Stop\"",
             "timeout": 10
           }
         ]
@@ -60,7 +65,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python \"${PLUGIN_ROOT}/scripts/wm.py\" hook codex PreCompact",
+            "command": "cd \"${PLUGIN_ROOT}/scripts\" && python -m wm_ai_coding hook codex PreCompact",
+            "commandWindows": "powershell -NoProfile -Command \"Set-Location -LiteralPath '${PLUGIN_ROOT}/scripts'; python -m wm_ai_coding hook codex PreCompact\"",
             "timeout": 10
           }
         ]
@@ -71,7 +77,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python \"${PLUGIN_ROOT}/scripts/wm.py\" hook codex PostCompact",
+            "command": "cd \"${PLUGIN_ROOT}/scripts\" && python -m wm_ai_coding hook codex PostCompact",
+            "commandWindows": "powershell -NoProfile -Command \"Set-Location -LiteralPath '${PLUGIN_ROOT}/scripts'; python -m wm_ai_coding hook codex PostCompact\"",
             "timeout": 10
           }
         ]

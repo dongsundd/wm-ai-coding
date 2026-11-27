@@ -74,7 +74,7 @@ def complete_task(tasks_path: Path, index: int, task_count: int = 2) -> None:
 
 
 def machine_for(repo: Path) -> StateMachine:
-    return StateMachine(repo, load_workflow(PLUGIN_ROOT / "skills" / "development-workflow" / "config" / "workflow.yaml"))
+    return StateMachine(repo, load_workflow(PLUGIN_ROOT / "skills" / "using-e2e" / "config" / "workflow.yaml"))
 
 
 def advance_stage(machine):

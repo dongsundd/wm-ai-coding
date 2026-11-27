@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "wm-ai-coding-runtime"
-version = "0.9.1"
+version = "0.9.3"
 description = "State-driven runtime for the WM AI Coding Harness"
 requires-python = ">=3.11"
 dependencies = ["PyYAML>=6.0"]
@@ -21,4 +21,4 @@ include = ["wm_ai_coding*"]
 exclude = ["tests", "tests.*"]
 
 [tool.setuptools.data-files]
-"share/wm-ai-coding" = ["../skills/development-workflow/config/workflow.yaml", "../skills/registry.yaml"]
+"share/wm-ai-coding" = ["../skills/using-e2e/config/workflow.yaml", "../skills/registry.yaml"]

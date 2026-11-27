@@ -1,4 +1,4 @@
 """WM AI Coding state-driven runtime."""
 
-__version__ = "0.1.0"
+from .infrastructure.identity import VERSION as __version__
 
