@@ -1,6 +1,6 @@
 # WM AI Coding skills
 
-`development-workflow` is the only development controller. It selects the change and earliest legal stage, creates scoped handoffs and verifies current evidence. Other skills return to it without selecting another stage.
+`using-e2e` is the only development controller. It selects the change and earliest legal stage, creates scoped handoffs and verifies current evidence. Other skills return to it without selecting another stage.
 
 ## Development lifecycle
 
@@ -27,7 +27,7 @@ The seven main states remain clarify → specify → tasks → apply → verify 
 
 | Category | Skills |
 |---|---|
-| Controller | development-workflow |
+| Controller | using-e2e |
 | Change operations | change-initialization, change-management |
 | Browser observation | browser-research |
 | Development methods | test-driven-development, systematic-debugging |
@@ -40,7 +40,8 @@ There are 24 canonical skill directories. Names use lowercase ASCII letters, dig
 
 | Previous name | Canonical destination |
 |---|---|
-| using-wm | development-workflow |
+| development-workflow | using-e2e |
+| using-wm | using-e2e |
 | brainstorming | requirements-analysis |
 | openspec-new-change | change-initialization |
 | openspec-propose | requirements-specification; technical design now runs as a required support |
@@ -59,6 +60,6 @@ There are 24 canonical skill directories. Names use lowercase ASCII letters, dig
 
 frontend-design, test-driven-development and systematic-debugging retain their names. Requirements research, technical design, test design, test execution, code review and code commit have dedicated responsibilities; see their SKILL.md files.
 
-Aliases normalize WM CLI handoff/role requests, not host slash-command discovery or removed filesystem paths. Use canonical names in new prompts and paths. Reinstall/reload version 0.9.1 to replace old plugin caches. Run `wm migrate` explicitly when the workflow checksum changes. Active execution returns to task baselining; if test-design.md is missing, rewind to specify, complete planning and reconcile/approve it under the existing authorization. Archived bytes and diagnostic history are not rewritten. Missing history remains an integrity failure.
+Aliases normalize WM CLI handoff/role requests, not host slash-command discovery or removed filesystem paths. Use canonical names in new prompts and paths. Reinstall/reload version 0.9.2 to replace old plugin caches. Run `wm migrate` explicitly when the workflow checksum changes. Active execution returns to task baselining; if test-design.md is missing, rewind to specify, complete planning and reconcile/approve it under the existing authorization. Archived bytes and diagnostic history are not rewritten. Missing history remains an integrity failure.
 
-See [runtime protocol](development-workflow/references/runtime.md) for commands, current-evidence gates, ordered support returns, review, recovery and archive. OpenSpec-style artifacts remain the source of truth under sdd; the official OpenSpec CLI and an openspec/ root are not used.
+See [runtime protocol](using-e2e/references/runtime.md) for commands, current-evidence gates, ordered support returns, review, recovery and archive. OpenSpec-style artifacts remain the source of truth under sdd; the official OpenSpec CLI and an openspec/ root are not used.

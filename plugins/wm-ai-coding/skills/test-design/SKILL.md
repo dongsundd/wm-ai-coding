@@ -1,7 +1,7 @@
 ---
 name: test-design
 description: Design traceable tests, data and environments before implementation when
-  development-workflow selects test design after technical and applicable frontend
+  using-e2e selects test design after technical and applicable frontend
   design.
 ---
 

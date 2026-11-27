@@ -1,15 +1,15 @@
 ---
 name: harmonyos-development
-description: Use only when `development-workflow` selects the HarmonyOS profile for an affected OpenSpec stage or task.
+description: Use only when `using-e2e` selects the HarmonyOS profile for an affected OpenSpec stage or task.
 ---
 
 ## Harness entry contract
 
-Execute only from a `development-workflow` handoff whose affected code scope activates HarmonyOS. A direct user request must enter `development-workflow`. Apply this profile only to the assigned stage or task, then return control to `development-workflow`.
+Execute only from a `using-e2e` handoff whose affected code scope activates HarmonyOS. A direct user request must enter `using-e2e`. Apply this profile only to the assigned stage or task, then return control to `using-e2e`.
 
 # HarmonyOS Development
 
-Apply HarmonyOS and ArkTS constraints as a technology profile inside `development-workflow`. This is an implementation overlay, not an independent workflow: OpenSpec, TDD, review, and delivery remain owned by the harness, and CodeGraph is used when available.
+Apply HarmonyOS and ArkTS constraints as a technology profile inside `using-e2e`. This is an implementation overlay, not an independent workflow: OpenSpec, TDD, review, and delivery remain owned by the harness, and CodeGraph is used when available.
 
 ## Select the profile
 

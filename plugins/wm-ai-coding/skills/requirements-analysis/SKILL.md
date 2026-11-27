@@ -1,12 +1,12 @@
 ---
 name: requirements-analysis
-description: Clarify goals, scope, constraints and acceptance intent when development-workflow
+description: Clarify goals, scope, constraints and acceptance intent when using-e2e
   selects requirements analysis for a software change.
 ---
 
 # Requirements Analysis
 
-Run only from the controller's clarify handoff, then return control. Direct development requests enter development-workflow. Use existing conversation and repository evidence before asking for missing information.
+Run only from the controller's clarify handoff, then return control. Direct development requests enter using-e2e. Use existing conversation and repository evidence before asking for missing information.
 
 Consumes user intent, any research findings and existing specifications. Produces `design.md#Requirements` in the assigned `sdd/changes/<change>/` with goals, users, scenarios, scope, non-goals, constraints, assumptions and unresolved decisions.
 

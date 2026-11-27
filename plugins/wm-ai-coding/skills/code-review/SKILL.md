@@ -1,7 +1,7 @@
 ---
 name: code-review
 description: Review changed code against requirements, design and current test evidence
-  when development-workflow selects review before final change verification.
+  when using-e2e selects review before final change verification.
 ---
 
 # Code Review

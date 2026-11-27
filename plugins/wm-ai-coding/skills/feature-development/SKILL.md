@@ -1,6 +1,6 @@
 ---
 name: feature-development
-description: Use only when `development-workflow` selects the apply stage for an OpenSpec change with valid design and task gates.
+description: Use only when `using-e2e` selects the apply stage for an OpenSpec change with valid design and task gates.
 license: MIT
 metadata:
   author: openspec
@@ -9,8 +9,8 @@ metadata:
 
 ## Controller contract
 
-Run only from a `development-workflow` handoff naming the change, stage, task and exact scope.
-A direct user request routes through `development-workflow`. Perform only the assigned operation,
+Run only from a `using-e2e` handoff naming the change, stage, task and exact scope.
+A direct user request routes through `using-e2e`. Perform only the assigned operation,
 then return its result to the controller; never invoke another stage skill.
 
 Use `<repo>/sdd/config.yaml`, `<repo>/sdd/specs/` and

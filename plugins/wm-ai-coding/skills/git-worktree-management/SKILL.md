@@ -1,11 +1,11 @@
 ---
 name: git-worktree-management
-description: Use only when `development-workflow` selects workspace isolation before applying an OpenSpec change.
+description: Use only when `using-e2e` selects workspace isolation before applying an OpenSpec change.
 ---
 
 ## Harness entry contract
 
-Execute only from a `development-workflow` handoff that names the repository, change, and authorized isolation scope. A direct user request must enter `development-workflow`. Prepare or verify isolation, then return control to `development-workflow`.
+Execute only from a `using-e2e` handoff that names the repository, change, and authorized isolation scope. A direct user request must enter `using-e2e`. Prepare or verify isolation, then return control to `using-e2e`.
 
 # Git Worktree Management
 

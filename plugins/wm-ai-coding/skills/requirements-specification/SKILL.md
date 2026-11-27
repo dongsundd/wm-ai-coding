@@ -1,7 +1,7 @@
 ---
 name: requirements-specification
 description: Write a change proposal and observable requirements with scenarios when
-  development-workflow selects the specify stage.
+  using-e2e selects the specify stage.
 license: MIT
 metadata:
   author: openspec
@@ -10,7 +10,7 @@ metadata:
 
 # Requirements Specification
 
-This is the specify primary. Run only from development-workflow's scoped handoff. Use `sdd/changes/<change>/`, durable `sdd/specs/` and the WM CLI, not the official OpenSpec CLI or another process root.
+This is the specify primary. Run only from using-e2e's scoped handoff. Use `sdd/changes/<change>/`, durable `sdd/specs/` and the WM CLI, not the official OpenSpec CLI or another process root.
 
 Consumes clarified goals, constraints and research. Produces `proposal.md`, delta `specs/**/spec.md` and the initial surrounding `design.md` structure. Preserve existing `## Frontend design` byte-for-byte; only frontend-design may replace it.
 

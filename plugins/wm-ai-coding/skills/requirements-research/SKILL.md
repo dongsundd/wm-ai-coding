@@ -1,12 +1,12 @@
 ---
 name: requirements-research
 description: Collect user, domain, current-system and reference-product facts when
-  development-workflow selects a bounded requirements investigation.
+  using-e2e selects a bounded requirements investigation.
 ---
 
 # Requirements Research
 
-Execute only as a support handoff under the active clarify or specify primary. Return evidence to development-workflow; do not select another skill or advance the stage.
+Execute only as a support handoff under the active clarify or specify primary. Return evidence to using-e2e; do not select another skill or advance the stage.
 
 Consumes a research question, decisions it will inform, sources and permitted scope. Produces `design.md#Requirements research` with source/date, finding, observed fact or inference, confidence, limitations and requirement implications.
 

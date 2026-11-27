@@ -1,6 +1,6 @@
 ---
 name: frontend-design
-description: Use only when `development-workflow` is in the design stage and a requirement or affected code scope changes a visible Web or app page, screen, component, layout, interaction, responsive behavior, accessibility behavior, or design system.
+description: Use only when `using-e2e` is in the design stage and a requirement or affected code scope changes a visible Web or app page, screen, component, layout, interaction, responsive behavior, accessibility behavior, or design system.
 ---
 
 # Frontend Design
@@ -9,7 +9,7 @@ Turn an accepted product direction into an implementation-ready interface design
 
 ## Harness entry contract
 
-Execute only from a `development-workflow` handoff for the active change's `specify` stage when `frontend_surface_changed` is true. A direct user request must enter `development-workflow`. Work only on the frontend design artifact, then return control to `development-workflow`.
+Execute only from a `using-e2e` handoff for the active change's `specify` stage when `frontend_surface_changed` is true. A direct user request must enter `using-e2e`. Work only on the frontend design artifact, then return control to `using-e2e`.
 
 Use a support handoff under the active requirements-specification primary, after technical-design returns and before test-design begins. The runtime requires that same parent and the ordered return evidence; this skill never advances a stage.
 
@@ -43,4 +43,4 @@ If no visible frontend surface changes, record `Frontend design: not applicable`
 
 ## Return evidence
 
-Return the changed design section, evidence consulted, acceptance criteria, open risks, and whether the design is ready for user approval. Return control to `development-workflow`; do not select or start the next stage.
+Return the changed design section, evidence consulted, acceptance criteria, open risks, and whether the design is ready for user approval. Return control to `using-e2e`; do not select or start the next stage.

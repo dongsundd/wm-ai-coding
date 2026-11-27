@@ -1,11 +1,11 @@
 ---
 name: test-driven-development
-description: Use only when `development-workflow` selects implementation of a behavior-changing OpenSpec task.
+description: Use only when `using-e2e` selects implementation of a behavior-changing OpenSpec task.
 ---
 
 ## Harness entry contract
 
-Execute only from a `development-workflow` handoff that names one valid task and its acceptance command. A direct user request must enter `development-workflow`. Complete only that task's RED-GREEN-REFACTOR loop, then return control to `development-workflow`.
+Execute only from a `using-e2e` handoff that names one valid task and its acceptance command. A direct user request must enter `using-e2e`. Complete only that task's RED-GREEN-REFACTOR loop, then return control to `using-e2e`.
 
 # Test-Driven Development (TDD)
 

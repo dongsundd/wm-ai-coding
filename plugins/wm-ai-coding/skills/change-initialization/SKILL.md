@@ -1,6 +1,6 @@
 ---
 name: change-initialization
-description: Use only when `development-workflow` selects creation of a new OpenSpec change after clarification.
+description: Use only when `using-e2e` selects creation of a new OpenSpec change after clarification.
 license: MIT
 metadata:
   author: openspec
@@ -9,8 +9,8 @@ metadata:
 
 ## Controller contract
 
-Run only from a `development-workflow` handoff naming the change, stage, task and exact scope.
-A direct user request routes through `development-workflow`. Perform only the assigned operation,
+Run only from a `using-e2e` handoff naming the change, stage, task and exact scope.
+A direct user request routes through `using-e2e`. Perform only the assigned operation,
 then return its result to the controller; never invoke another stage skill.
 
 Use `<repo>/sdd/config.yaml`, `<repo>/sdd/specs/` and
@@ -30,4 +30,4 @@ Support/profile calls use `wm handoff --skill <name> --parent <running-id>` and 
 
 After clarification, create only the assigned direct-root change scaffold. Choose no
 stage independently. Do not fabricate approved artifacts or overwrite an existing
-change. Return the created paths and unresolved questions to `development-workflow`.
+change. Return the created paths and unresolved questions to `using-e2e`.

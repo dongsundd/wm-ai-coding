@@ -1,6 +1,6 @@
 schema_version: 1
 skills:
-  development-workflow:
+  using-e2e:
     role: controller
     stages:
     - clarify
@@ -127,7 +127,8 @@ skills:
     - close
     - archive
 aliases:
-  using-wm: development-workflow
+  development-workflow: using-e2e
+  using-wm: using-e2e
   brainstorming: requirements-analysis
   openspec-new-change: change-initialization
   openspec-propose: requirements-specification

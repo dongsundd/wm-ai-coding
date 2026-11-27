@@ -1,7 +1,7 @@
 ---
 name: code-commit
 description: Prepare and perform scoped local Git commits under existing authorization
-  when development-workflow selects a commit operation during development or delivery.
+  when using-e2e selects a commit operation during development or delivery.
 ---
 
 # Code Commit

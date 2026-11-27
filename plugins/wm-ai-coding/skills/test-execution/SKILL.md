@@ -1,7 +1,7 @@
 ---
 name: test-execution
 description: Execute task tests and final automated or browser acceptance with current
-  evidence when development-workflow selects testing during apply or verify.
+  evidence when using-e2e selects testing during apply or verify.
 ---
 
 # Test Execution

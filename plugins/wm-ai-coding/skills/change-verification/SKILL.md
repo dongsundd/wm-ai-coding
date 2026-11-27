@@ -1,6 +1,6 @@
 ---
 name: change-verification
-description: Use only when `development-workflow` selects verification of an implemented OpenSpec change.
+description: Use only when `using-e2e` selects verification of an implemented OpenSpec change.
 license: MIT
 metadata:
   author: openspec
@@ -9,8 +9,8 @@ metadata:
 
 ## Controller contract
 
-Run only from a `development-workflow` handoff naming the change, stage, task and exact scope.
-A direct user request routes through `development-workflow`. Perform only the assigned operation,
+Run only from a `using-e2e` handoff naming the change, stage, task and exact scope.
+A direct user request routes through `using-e2e`. Perform only the assigned operation,
 then return its result to the controller; never invoke another stage skill.
 
 Use `<repo>/sdd/config.yaml`, `<repo>/sdd/specs/` and
@@ -35,7 +35,7 @@ completed tasks, actual diff and tests. Compare predicted impact with actual dep
 when CodeGraph is available. Do not infer success from checkboxes or report prose.
 
 Create `verification-plan.json` as documented in
-`../development-workflow/references/runtime.md`. Declare exact argv checks for focused/full tests,
+`../using-e2e/references/runtime.md`. Declare exact argv checks for focused/full tests,
 applicable static/build checks, and coverage for every changed requirement and scenario.
 Run each using `wm --repo <repo> check <check-id> --change <change>` through the host's
 normal permission boundary. A command is authorized by the task context, not by merely
@@ -43,6 +43,10 @@ appearing in JSON. Local run records preserve status, logs and input fingerprint
 
 Write `verification.md` mapping requirements and scenarios to code, tests, run IDs,
 review findings and residual risks. Include applicable browser/profile evidence.
+Link the project's durable README/runbook or knowledge document when the change
+established reusable API behavior, deployment steps, operational limits or follow-up
+verification. Distinguish observed behavior from inference and explicitly record
+untested external or physical effects. Keep secrets and transient credentials out.
 Resolve blocking findings. Say `Ready for archive` only after all required checks pass;
 otherwise record incomplete checks explicitly and return blocked. The controller
 rechecks cumulative gates, coverage and fresh run records before advancing.

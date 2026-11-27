@@ -1,11 +1,11 @@
 ---
 name: browser-research
-description: Use only when `development-workflow` selects browser-visible research evidence for an OpenSpec change.
+description: Use only when `using-e2e` selects browser-visible research evidence for an OpenSpec change.
 ---
 
 ## Harness entry contract
 
-Execute only from a `development-workflow` handoff that names the change, browser scope, and clarify or specify stage. A direct user request must enter `development-workflow`. Record only the assigned evidence, then return control to `development-workflow`.
+Execute only from a `using-e2e` handoff that names the change, browser scope, and clarify or specify stage. A direct user request must enter `using-e2e`. Record only the assigned evidence, then return control to `using-e2e`.
 
 # Browser Research
 

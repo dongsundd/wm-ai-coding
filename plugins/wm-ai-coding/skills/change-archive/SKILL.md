@@ -1,6 +1,6 @@
 ---
 name: change-archive
-description: Use only when `development-workflow` selects the archive stage for a verified OpenSpec change.
+description: Use only when `using-e2e` selects the archive stage for a verified OpenSpec change.
 license: MIT
 metadata:
   author: openspec
@@ -9,8 +9,8 @@ metadata:
 
 ## Controller contract
 
-Run only from a `development-workflow` handoff naming the change, stage, task and exact scope.
-A direct user request routes through `development-workflow`. Perform only the assigned operation,
+Run only from a `using-e2e` handoff naming the change, stage, task and exact scope.
+A direct user request routes through `using-e2e`. Perform only the assigned operation,
 then return its result to the controller; never invoke another stage skill.
 
 Use `<repo>/sdd/config.yaml`, `<repo>/sdd/specs/` and
@@ -45,6 +45,6 @@ The controller owns delivery and any separately authorized Git integration.
 
 ## Batch mode
 
-Consume only an explicit list of verified changes from development-workflow. Validate each change's current gates and existing authorization separately; resolve conflicting specification deltas before closure. Do not infer a safe order from names.
+Consume only an explicit list of verified changes from using-e2e. Validate each change's current gates and existing authorization separately; resolve conflicting specification deltas before closure. Do not infer a safe order from names.
 
 The controller selects each change and creates its own change-archive handoff, then invokes `wm archive --change <name>` serially. Stop on failure and report completed/pending changes; retry recorded intents idempotently. A single batch invocation cannot bypass per-change gates or move directories manually.

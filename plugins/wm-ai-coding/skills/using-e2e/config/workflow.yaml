@@ -1,6 +1,6 @@
 schema_version: 1
 protocol_version: 2
-name: development-workflow
+name: using-e2e
 initial: clarify
 gates:
 - design_approved

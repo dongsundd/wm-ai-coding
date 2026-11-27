@@ -2,7 +2,7 @@
 
 ## Ownership
 
-`development-workflow` is the only user-facing controller. OpenSpec artifacts are the development source of truth. Every other skill is an independently maintained stage or profile that runs only from a harness handoff and returns control afterward.
+`using-e2e` is the only user-facing controller. OpenSpec artifacts are the development source of truth. Every other skill is an independently maintained stage or profile that runs only from a harness handoff and returns control afterward.
 
 Use direct-root paths only:
 
@@ -60,7 +60,7 @@ requirements-specification creates the surrounding `design.md` structure first, 
 - `tasks.md` is the only implementation plan.
 - Verification maps requirements to code, tests, reviews, builds, graph recheck, and residual risk.
 
-Stage and support skills never select one another. `development-workflow` inspects state after every handoff and chooses the next legal stage.
+Stage and support skills never select one another. `using-e2e` inspects state after every handoff and chooses the next legal stage.
 
 ## Task quality
 

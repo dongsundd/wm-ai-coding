@@ -1,7 +1,7 @@
 ---
 name: technical-design
 description: Design architecture, interfaces and implementation impact after requirements
-  specification when development-workflow selects technical design.
+  specification when using-e2e selects technical design.
 ---
 
 # Technical Design

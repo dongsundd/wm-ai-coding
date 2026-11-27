@@ -1,15 +1,15 @@
 ---
 name: python-development
-description: Use only when `development-workflow` selects the Python profile for an affected OpenSpec stage or task.
+description: Use only when `using-e2e` selects the Python profile for an affected OpenSpec stage or task.
 ---
 
 ## Harness entry contract
 
-Execute only from a `development-workflow` handoff whose affected code scope activates Python. A direct user request must enter `development-workflow`. Apply this profile only to the assigned stage or task, then return control to `development-workflow`.
+Execute only from a `using-e2e` handoff whose affected code scope activates Python. A direct user request must enter `using-e2e`. Apply this profile only to the assigned stage or task, then return control to `using-e2e`.
 
 # Python Development
 
-Apply Python constraints as a technology profile inside `development-workflow`. This profile supplements OpenSpec, TDD, review, and delivery, and uses CodeGraph when it is available; it does not create a separate workflow.
+Apply Python constraints as a technology profile inside `using-e2e`. This profile supplements OpenSpec, TDD, review, and delivery, and uses CodeGraph when it is available; it does not create a separate workflow.
 
 ## Select the profile
 
